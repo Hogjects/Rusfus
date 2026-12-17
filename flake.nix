@@ -14,8 +14,21 @@
           rustc
           rustfmt
           clippy
+
+          uv
         ];
-        env.RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
+        env = {
+          RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
+          LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath (with pkgs; [
+            wayland
+            libxkbcommon
+            vulkan-loader
+
+            libX11
+            libXcursor
+            libXi
+          ]);
+        };
         shellHook = "${pkgs.lib.getExe pkgs.prek} install";
       };
     });
