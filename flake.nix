@@ -1,6 +1,10 @@
 {
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz";
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -11,16 +15,22 @@
         "aarch64-linux"
       ];
       forAllSystems =
-        f: inputs.nixpkgs.lib.genAttrs systems (system: f inputs.nixpkgs.legacyPackages.${system});
+        f:
+        inputs.nixpkgs.lib.genAttrs systems (
+          system:
+          f (
+            import inputs.nixpkgs {
+              inherit system;
+              overlays = [ (import inputs.rust-overlay) ];
+            }
+          )
+        );
     in
     {
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
-            cargo
-            rustc
-            rustfmt
-            clippy
+            (rust-bin.fromRustupToolchainFile ./rust-toolchain.toml)
 
             uv
           ];
