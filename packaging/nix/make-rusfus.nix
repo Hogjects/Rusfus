@@ -3,7 +3,6 @@
   package,
   executable,
 }:
-
 {
   lib,
   rustPlatform,
@@ -15,7 +14,6 @@
   libXcursor,
   libXi,
 }:
-
 rustPlatform.buildRustPackage {
   pname = package;
   version = (fromTOML (builtins.readFile ../../${dir}/Cargo.toml)).package.version;

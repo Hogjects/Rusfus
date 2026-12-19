@@ -47,5 +47,6 @@
         gui = pkgs.callPackage ./packaging/nix/gui.nix { };
         default = cli;
       });
+      formatter = forAllSystems (pkgs: pkgs.nixfmt-tree);
     };
 }
